@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>PASSFORGE | Cyber System</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css" />
+  <!-- Google Fonts for futuristic look -->
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- Animated Canvas Background -->
+<canvas id="cyber-bg"></canvas>
+
+<!-- Top Navigation -->
+<nav class="glass-nav">
+  <div class="nav-content">
+    <h1 class="logo glitch" data-text="PASSFORGE">PASSFORGE</h1>
+    <ul>
+      <li onclick="showPage('about')" class="nav-link active">About</li>
+      <li onclick="showPage('analyzer')" class="nav-link">Analyzer</li>
+      <li onclick="showPage('generator')" class="nav-link">Generator</li>
+      <li onclick="showPage('feedback')" class="nav-link">Feedback</li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ABOUT SECTION -->
+<section id="about" class="page active about-section">
+  <div class="content-wrapper">
+    <h1 class="page-title holographic-text">Cyber Password Defense</h1>
+
+    <div class="about-grid">
+      <div class="about-card tilt-card">
+        <div class="card-glow"></div>
+        <div class="card-icon">🔓</div>
+        <h3>How Cyber Crimes Happen</h3>
+        <p>Most cyber crimes begin with weak or reused passwords. Attackers target predictable credentials to gain unauthorized system access.</p>
+        <div class="cyber-lines"></div>
+      </div>
+
+      <div class="about-card tilt-card">
+        <div class="card-glow"></div>
+        <div class="card-icon">⚔️</div>
+        <h3>Common Attack Techniques</h3>
+        <p>Brute force attacks, dictionary attacks, credential stuffing, and leaked database exploitation are widely used attack methods.</p>
+        <div class="cyber-lines"></div>
+      </div>
+
+      <div class="about-card tilt-card highlight">
+        <div class="card-glow"></div>
+        <div class="card-icon">🛡️</div>
+        <h3>How PASSFORGE Protects</h3>
+        <p>PASSFORGE prevents weak password usage by analyzing strength, entropy, and leaked patterns in real-time.</p>
+        <div class="cyber-lines"></div>
+      </div>
+
+      <div class="about-card tilt-card">
+        <div class="card-glow"></div>
+        <div class="card-icon">⚙️</div>
+        <h3>Security Techniques Used</h3>
+        <p>Multi-rule validation, entropy estimation, attack-time simulation, and cryptographic randomness.</p>
+        <div class="cyber-lines"></div>
+      </div>
+
+      <div class="about-card tilt-card neon">
+        <div class="card-glow"></div>
+        <div class="card-icon">🌐</div>
+        <h3>Why This Matters</h3>
+        <p>Strengthening password habits significantly reduces real-world cyber crime success rates.</p>
+        <div class="cyber-lines"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ANALYZER SECTION -->
+<section id="analyzer" class="page analyzer-section">
+  <div class="content-wrapper console-box">
+    <div class="console-header">
+      <span class="dot red"></span>
+      <span class="dot yellow"></span>
+      <span class="dot green"></span>
+      <span class="title">SECURE_TERMINAL_V2</span>
+    </div>
+
+    <h1 class="holographic-text">Password Strength Analyzer</h1>
+    
+    <div class="input-container">
+      <input type="password" id="password" class="cyber-input" placeholder="Enter Credentials" />
+      <button class="cyber-btn icon-btn" onclick="togglePwd()">👁️</button>
+    </div>
+
+    <div class="alert-box hidden" id="weak-alert">
+      <div class="alert-content">
+        <span class="warning-icon">⚠️</span>
+        <div>
+          <h4>CRITICAL VULNERABILITY DETECTED</h4>
+          <p id="exposure-warning"></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="analyzer-dashboard">
+      <div class="ring-container">
+        <svg class="progress-ring" viewBox="0 0 120 120">
+          <circle class="ring-bg" cx="60" cy="60" r="54"></circle>
+          <circle class="ring-fill" id="strength-ring" cx="60" cy="60" r="54"></circle>
+        </svg>
+        <div class="ring-text" id="strength-percent">0%</div>
+      </div>
+      
+      <div class="stats-container">
+        <div class="stat-box">
+          <span class="stat-label">STATUS</span>
+          <span class="stat-value" id="strength-text">Awaiting Input</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">EST. CRACK TIME</span>
+          <span class="stat-value" id="crack-time">--</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">ENTROPY</span>
+          <div class="entropy-visualizer" id="entropy-vis">
+             <!-- Generated via JS -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <ul class="cyber-rules rules">
+      <li id="rule-length"><span class="checkbox"></span> Minimum 8 chars</li>
+      <li id="rule-upper"><span class="checkbox"></span> Uppercase</li>
+      <li id="rule-number"><span class="checkbox"></span> Number</li>
+      <li id="rule-special"><span class="checkbox"></span> Special char</li>
+    </ul>
+  </div>
+</section>
+
+<!-- GENERATOR SECTION -->
+<section id="generator" class="page generator-section">
+  <div class="content-wrapper control-panel">
+    <div class="panel-decor line-1"></div>
+    <div class="panel-decor line-2"></div>
+    
+    <h1 class="holographic-text">Sector: Keygen Matrix</h1>
+
+    <div class="generator-tabs">
+      <button class="cyber-tab active" data-tab="random">RANDOM MODE</button>
+      <button class="cyber-tab" data-tab="smart">SMART MODE</button>
+      <button class="cyber-tab" data-tab="passphrase">PASSPHRASE MODE</button>
+    </div>
+
+    <div class="generator-display" style="position: relative;">
+      <p id="generated-password" class="glitch-text-gen">OUTPUT_READY</p>
+      <div class="gen-particles" id="gen-particles"></div>
+      
+      <!-- Console Loading UI -->
+      <div class="console-loader hidden" id="console-loader">
+        <div class="loader-bar"></div>
+        <span class="loader-text">GENERATING SYSTEM KEY...</span>
+      </div>
+
+      <button class="cyber-btn copy-btn" onclick="copyPassword()">COPY <span class="flash-overlay"></span></button>
+    </div>
+
+    <!-- Password Metadata Display for Generated Pass -->
+    <div class="gen-meta">
+      <div class="stat-box">
+        <span class="stat-label">STRENGTH</span>
+        <span class="stat-value" id="gen-strength">--</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-label">EST. CRACK TIME</span>
+        <span class="stat-value" id="gen-crack-time">--</span>
+      </div>
+    </div>
+
+    <div class="tab-content active" id="tab-random">
+      <div class="controls-grid">
+        <div class="control-box">
+          <label>Encryption Length: <span id="lenValue" class="neon-text">16</span></label>
+          <input type="range" id="length" class="cyber-slider" min="8" max="64" value="16" />
+        </div>
+        <div class="control-box">
+          <label>Parameters</label>
+          <div class="cyber-checkboxes">
+            <label><input type="checkbox" id="chk-upper" checked> Uppercase</label>
+            <label><input type="checkbox" id="chk-lower" checked> Lowercase</label>
+            <label><input type="checkbox" id="chk-num" checked> Numbers</label>
+            <label><input type="checkbox" id="chk-sym" checked> Symbols</label>
+          </div>
+        </div>
+      </div>
+      <div class="pool-visualizer">
+        <label>Character Pool Matrix</label>
+        <div class="char-pool" id="char-pool">
+          <!-- Filled by JS -->
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-content" id="tab-smart">
+      <p class="tab-subtitle">Answer a few safe personal questions. We will use those answers to algorithmically forge a custom strong key.</p>
+      <div class="smart-form">
+        <div class="form-group">
+          <label>Favorite Color</label>
+          <input type="text" id="smart-color" class="cyber-input" placeholder="e.g. Neon" />
+        </div>
+        <div class="form-group">
+          <label>Pet Name / Spirit Animal</label>
+          <input type="text" id="smart-pet" class="cyber-input" placeholder="e.g. Tiger" />
+        </div>
+        <div class="form-group">
+          <label>Birth Year / Memorable Year</label>
+          <input type="number" id="smart-year" class="cyber-input" placeholder="e.g. 2077" />
+        </div>
+        <div class="form-group">
+          <label>Favorite Symbol</label>
+          <input type="text" id="smart-symbol" class="cyber-input" placeholder="e.g. @" maxlength="3" />
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-content" id="tab-passphrase">
+      <p class="tab-subtitle">Generate highly secure, human-readable structural passphrases.</p>
+      <div class="controls-grid">
+        <div class="control-box">
+          <label>Word Count: <span id="wordValue" class="neon-text">4</span></label>
+          <input type="range" id="words" class="cyber-slider" min="3" max="8" value="4" />
+        </div>
+        <div class="control-box">
+          <label>Separator: <span id="sepValue" class="neon-text">Hyphen (-)</span></label>
+          <select id="separator" class="cyber-input">
+            <option value="-">Hyphen (-)</option>
+            <option value="_">Underscore (_)</option>
+            <option value=" ">Space ( )</option>
+            <option value=".">Dot (.)</option>
+            <option value="camel">CamelCase</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <button class="cyber-btn primary-btn animated-btn" onclick="generatePassword()">INITIALIZE_GENERATOR</button>
+  </div>
+</section>
+
+<!-- FEEDBACK SECTION -->
+<section id="feedback" class="page feedback-section">
+  <div class="content-wrapper console-box">
+    <h1 class="holographic-text">Transmit Feedback</h1>
+    
+    <div class="form-group">
+      <label>User Identity</label>
+      <input type="text" class="cyber-input" placeholder="Alias / Callsign" />
+    </div>
+    
+    <div class="form-group">
+      <label>Data Packet</label>
+      <textarea class="cyber-input" rows="4" placeholder="Enter logs..."></textarea>
+    </div>
+
+    <button class="cyber-btn primary-btn animated-btn">TRANSMIT</button>
+  </div>
+</section>
+
+<footer>
+  <p>PASSFORGE | SECURE SYSTEM TERMINAL | V2.0</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
